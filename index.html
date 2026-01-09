@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My To-Do List</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>My To-Do List</h1>
+            <p class="subtitle">Organize your tasks efficiently</p>
+        </header>
+
+        <div class="app-wrapper">
+            <form id="todo-form" class="todo-form">
+                <div class="form-group">
+                    <input 
+                        type="text" 
+                        id="todo-input" 
+                        class="todo-input" 
+                        placeholder="What needs to be done?" 
+                        required
+                        autocomplete="off"
+                    >
+                    <input 
+                        type="date" 
+                        id="date-input" 
+                        class="date-input" 
+                        required
+                    >
+                    <button type="submit" class="btn-add">
+                        <span>Add Task</span>
+                    </button>
+                </div>
+                <p class="error-message" id="error-message"></p>
+            </form>
+
+            <div class="filters">
+                <button class="filter-btn active" data-filter="all">
+                    All <span class="count" id="count-all">0</span>
+                </button>
+                <button class="filter-btn" data-filter="active">
+                    Active <span class="count" id="count-active">0</span>
+                </button>
+                <button class="filter-btn" data-filter="completed">
+                    Completed <span class="count" id="count-completed">0</span>
+                </button>
+            </div>
+
+            <div class="todo-container">
+                <ul id="todo-list" class="todo-list"></ul>
+                <div class="empty-state" id="empty-state">
+                    <svg width="100" height="100" viewBox="0 0 100 100" fill="none">
+                        <circle cx="50" cy="50" r="45" stroke="#e0e0e0" stroke-width="2"/>
+                        <path d="M30 50L45 65L70 35" stroke="#e0e0e0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <p>No tasks yet. Add one to get started!</p>
+                </div>
+            </div>
+
+            <div class="footer-stats">
+                <p id="stats-text">0 tasks remaining</p>
+                <button class="btn-clear" id="clear-completed">Clear Completed</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
